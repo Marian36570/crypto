@@ -1,90 +1,196 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="uk">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Artisan Rénovation & Plomberie Paris</title>
+    <title>CryptoScan | Порівняння Бірж</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary: #1a73e8;
-            --dark: #202124;
-            --success: #25D366;
+            --bg: #0b0e11;
+            --card: #181a20;
+            --primary: #f0b90b; /* Колір як у Binance */
+            --text: #eaecef;
+            --up: #0ecb81;
+            --down: #f6465d;
         }
-        body { 
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
-            margin: 0; padding: 0; background-color: #f8f9fa; color: var(--dark); 
-            line-height: 1.6;
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
         }
-        header { 
-            background: linear-gradient(135deg, #0044cc, #0077ff); 
-            color: white; padding: 60px 20px; text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+
+        header {
+            padding: 30px 20px;
+            text-align: center;
+            background: var(--card);
+            border-bottom: 1px solid #333;
         }
-        .container { max-width: 500px; margin: -40px auto 20px; padding: 0 15px; }
-        .card { 
-            background: white; padding: 25px; border-radius: 15px; 
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1); margin-bottom: 20px;
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--primary);
+            margin: 0;
+            font-size: 24px;
+            letter-spacing: 2px;
         }
-        h1 { margin: 0; font-size: 28px; letter-spacing: 1px; }
-        h3 { color: var(--primary); border-bottom: 2px solid #f0f0f0; padding-bottom: 10px; }
-        .services-list { text-align: left; list-style: none; padding: 0; }
-        .services-list li { padding: 8px 0; border-bottom: 1px solid #eee; }
-        .services-list li::before { content: "✅ "; }
-        
-        .btn-whatsapp { 
-            display: flex; align-items: center; justify-content: center;
-            background: var(--success); color: white; padding: 18px; 
-            text-decoration: none; border-radius: 50px; font-weight: bold; 
-            font-size: 20px; transition: transform 0.2s;
-            box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3);
+
+        .container {
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 0 15px;
+            flex: 1;
         }
-        .btn-whatsapp:active { transform: scale(0.95); }
-        
-        .lang-switch { font-size: 14px; color: #666; margin-bottom: 15px; }
-        footer { padding: 40px 20px; font-size: 13px; color: #999; }
+
+        /* Перемикач монет */
+        .selector {
+            display: flex;
+            background: var(--card);
+            border-radius: 12px;
+            padding: 5px;
+            margin-bottom: 20px;
+            gap: 5px;
+        }
+
+        .coin-btn {
+            flex: 1;
+            border: none;
+            background: none;
+            color: #848e9c;
+            padding: 12px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .coin-btn.active {
+            background: #2b2f36;
+            color: var(--primary);
+        }
+
+        /* Таблиця */
+        .exchange-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .exchange-card {
+            background: var(--card);
+            border-radius: 16px;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid transparent;
+            transition: 0.3s;
+        }
+
+        .exchange-card.best-buy {
+            border-color: var(--up);
+            background: rgba(14, 203, 129, 0.05);
+        }
+
+        .ex-info { display: flex; flex-direction: column; }
+        .ex-name { font-weight: bold; font-size: 16px; }
+        .ex-status { font-size: 10px; color: var(--up); font-weight: bold; margin-top: 4px; }
+
+        .ex-prices { text-align: right; }
+        .price-row { margin-bottom: 5px; }
+        .label { font-size: 10px; color: #848e9c; text-transform: uppercase; margin-right: 8px; }
+        .price-val { font-family: 'Orbitron', sans-serif; font-size: 15px; font-weight: bold; }
+        .buy { color: var(--up); }
+        .sell { color: var(--down); }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 12px;
+            color: #848e9c;
+        }
+
+        .nav-back {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 14px;
+        }
     </style>
 </head>
 <body>
 
 <header>
-    <h1>ARTISAN RÉNOVATION</h1>
-    <p>Plomberie • Carrelage • Bricolage</p>
-    <p>📍 Paris et Île-de-France</p>
+    <h1>CRYPTO SCANNER</h1>
+    <div style="font-size: 10px; color: #848e9c; margin-top: 5px;">LIVE MARKET DATA</div>
 </header>
 
 <div class="container">
-    <div class="lang-switch">
-        🇫🇷 Je parle français (par écrit) | 🇺🇦 Розмовляю українською
+    <div class="selector">
+        <button class="coin-btn active" onclick="setCoin('BTC')">BTC</button>
+        <button class="coin-btn" onclick="setCoin('ETH')">ETH</button>
+        <button class="coin-btn" onclick="setCoin('USDT')">USDT/UAH</button>
     </div>
 
-    <div class="card">
-        <h3>Mes Services</h3>
-        <ul class="services-list">
-            <li><strong>Plomberie :</strong> Fuites, mitigeurs, WC, éviers</li>
-            <li><strong>Carrelage :</strong> Pose propre et précise</li>
-            <li><strong>Salle de bain :</strong> Rénovation complète</li>
-            <li><strong>Montage :</strong> Meubles IKEA, cuisine, étagères</li>
-            <li><strong>Électricité :</strong> Prises, luminaires</li>
-        </ul>
-    </div>
+    <div id="list" class="exchange-list">
+        </div>
 
-    <div class="card">
-        <h3>Qualité & Garantie</h3>
-        <p>Travail professionnel, propre et rapide. Devis gratuit sur photo.</p>
-    </div>
-
-    <a href="https://wa.me/ВАШ_НОМЕР_ТУТ" class="btn-whatsapp">
-        💬 Contact via WhatsApp
-    </a>
-    
-    <p style="margin-top: 15px; font-size: 14px; color: #666;">
-        (Réponse rapide par message)
-    </p>
+    <a href="index.html" class="nav-back">← Повернутися до Artisan Pro</a>
 </div>
 
 <footer>
-    &copy; 2026 Artisan Pro Paris<br>
-    Spécialiste en dépannage et rénovation
+    &copy; 2026 CryptoScan Logic. Data simulated for educational purposes.
 </footer>
 
-</body>
-</html>
+<script>
+    let currentCoin = 'BTC';
+    const exchanges = [
+        { name: 'Binance', fee: 0.001 },
+        { name: 'Bybit', fee: 0.0012 },
+        { name: 'Kraken', fee: 0.0009 },
+        { name: 'WhiteBIT', fee: 0.0015 }
+    ];
+
+    const prices = { 'BTC': 67200, 'ETH': 3540, 'USDT': 39.40 };
+
+    function setCoin(coin) {
+        currentCoin = coin;
+        document.querySelectorAll('.coin-btn').forEach(b => {
+            b.classList.remove('active');
+            if(b.innerText === coin) b.classList.add('active');
+        });
+        render();
+    }
+
+    function render() {
+        const list = document.getElementById('list');
+        const base = prices[currentCoin] * (1 + (Math.random() * 0.004 - 0.002));
+        
+        // Робимо розрахунок для кожної біржі
+        let data = exchanges.map(ex => {
+            return {
+                name: ex.name,
+                buy: base * (1 + ex.fee),
+                sell: base * (1 - ex.fee)
+            };
+        });
+
+        // Сортуємо: де найдешевше купити
+        data.sort((a, b) => a.buy - b.buy);
+
+        list.innerHTML = '';
+        data.forEach((ex, i) => {
+            const isBest = i === 0;
+            list.innerHTML += `
+                <div class="exchange-card ${isBest ? 'best-buy' : ''}">
+                    <div class="ex-info">
+                        <span class="ex-name">${ex.name}</span>
+                        ${isBest ? '<span class="ex-status
